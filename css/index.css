@@ -1,0 +1,311 @@
+/* css/estilos.css */
+
+:root {
+    --font-primary: 'Plus Jakarta Sans', sans-serif;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    
+    /* Colores pastel para las columnas */
+    --accent-indigo: #6366f1;
+    --accent-indigo-light: #eeef2;
+    
+    --col-pendiente-border: #6366f1;
+    --col-pendiente-bg: #f0f3ff;
+    
+    --col-proceso-border: #f59e0b;
+    --col-proceso-bg: #fffbeb;
+    
+    --col-completado-border: #10b981;
+    --col-completado-bg: #ecfdf5;
+
+    --border-radius: 14px;
+    --transition: all 0.25s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Header & Formulario */
+.header {
+    background: var(--bg-card);
+    padding: 20px 24px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent-indigo);
+}
+
+.logo i {
+    font-size: 1.6rem;
+}
+
+.logo h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.form-tarea {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.form-tarea input {
+    font-family: var(--font-primary);
+    padding: 10px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-tarea input[name="titulo"] {
+    flex: 2;
+}
+
+.form-tarea input[name="descripcion"] {
+    flex: 3;
+}
+
+.form-tarea input:focus {
+    border-color: var(--accent-indigo);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.btn-agregar {
+    font-family: var(--font-primary);
+    background-color: var(--accent-indigo);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-agregar:hover {
+    background-color: #4f46e5;
+    transform: translateY(-1px);
+}
+
+/* Grid del Kanban */
+.kanban-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* Estilos de Columnas */
+.columna {
+    background: #f1f5f9;
+    border-radius: var(--border-radius);
+    padding: 18px;
+    min-height: 400px;
+    border-top: 4px solid transparent;
+}
+
+.col-pendiente { border-color: var(--col-pendiente-border); }
+.col-proceso { border-color: var(--col-proceso-border); }
+.col-completado { border-color: var(--col-completado-border); }
+
+.columna-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.columna-header h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-main);
+}
+
+.contador {
+    background: #e2e8f0;
+    color: var(--text-main);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+/* Tarjetas */
+.lista-tareas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tarjeta-tarea {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid #e2e8f0;
+    transition: var(--transition);
+}
+
+.tarjeta-tarea:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.tarjeta-tarea h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.tarjeta-tarea p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.tarjeta-completada h3 {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* Botones de acción */
+.acciones {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.btn-mover {
+    font-family: var(--font-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.btn-mover:hover {
+    background-color: var(--accent-indigo);
+    color: #fff;
+}
+
+.btn-mover.secundario {
+    background-color: #f1f5f9;
+    color: var(--text-muted);
+}
+
+.btn-mover.secundario:hover {
+    background-color: #e2e8f0;
+    color: var(--text-main);
+}
+
+/* Adaptación Móvil */
+@media (max-width: 640px) {
+    body {
+        padding: 12px;
+    }
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .form-tarea {
+        flex-direction: column;
+    }
+}
+
+/* Botón Eliminar (Rojo pastel) */
+.btn-mover.btn-eliminar {
+    background-color: #fef2f2;
+    color: #ef4444;
+    padding: 6px 10px; /* Un poco más cuadrado para el icono */
+}
+
+.btn-mover.btn-eliminar:hover {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+    border-top: 1px solid #e2e8f0;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer p {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.footer .separador {
+    color: #cbd5e1;
+    margin: 0 8px;
+}
+
+.footer .redes {
+    display: flex;
+    gap: 16px;
+}
+
+.footer .redes a {
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.footer .redes a:hover {
+    color: var(--accent-indigo);
+    transform: translateY(-3px);
+}
