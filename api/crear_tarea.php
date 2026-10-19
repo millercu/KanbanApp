@@ -1,34 +1,29 @@
 <?php
-// api/crear_tarea.php
-
 require_once '../config/db.php';
+date_default_timezone_set('America/Bogota'); // Ajusta a tu zona horaria
 
-// Verificar que la solicitud se realice mediante el método POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    
-    // Obtener y limpiar los campos del formulario
     $titulo = trim($_POST['titulo'] ?? '');
     $descripcion = trim($_POST['descripcion'] ?? '');
+    
+    // Si no envía fecha, toma la fecha y hora actual
+    $fecha_limite = !empty($_POST['fecha_limite']) ? $_POST['fecha_limite'] : date('Y-m-d H:i:s');
 
-    // Validar que el título sea obligatorio
     if (!empty($titulo)) {
         try {
-            // Consulta preparada para insertar la tarea con estado por defecto 'pendiente'
-            $sql = "INSERT INTO tareas (titulo, descripcion, estado) VALUES (:titulo, :descripcion, 'pendiente')";
+            $sql = "INSERT INTO tareas (titulo, descripcion, fecha_limite, estado) 
+                    VALUES (:titulo, :descripcion, :fecha_limite, 'pendiente')";
             $stmt = $pdo->prepare($sql);
-            
-            // Ejecutar la inserción vinculando los parámetros
             $stmt->execute([
-                ':titulo'      => $titulo,
-                ':descripcion' => !empty($descripcion) ? $descripcion : null
+                ':titulo'       => $titulo,
+                ':descripcion'  => !empty($descripcion) ? $descripcion : null,
+                ':fecha_limite' => $fecha_limite
             ]);
         } catch (PDOException $e) {
             die("Error al guardar la tarea: " . $e->getMessage());
         }
     }
 }
-
-// Redirigir al usuario de vuelta a la vista principal del tablero
 header('Location: ../index.php');
 exit;
 ?>
